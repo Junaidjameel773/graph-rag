@@ -79,14 +79,14 @@ Interactive API docs are at http://localhost:8000/docs.
 
 ## Configuration
 
-The service needs no configuration yet. These settings are planned and listed in [`.env.example`](.env.example):
+Settings are environment variables, listed in [`.env.example`](.env.example). To load them from a file, copy it to `.env` and start the service with `uv run --env-file .env uvicorn graph_rag.main:app`. Blank values mean the default.
 
 | Variable | Default | Description | Status |
 |----------|---------|-------------|--------|
-| `GRAPHRAG_LLM_BASE_URL` | `http://localhost:11434/v1` | OpenAI-compatible server for extraction, answers and embeddings | Planned |
-| `GRAPHRAG_LLM_API_KEY` | | Bearer token, if the server needs one | Planned |
-| `GRAPHRAG_LLM_MODEL` | `qwen2.5:7b` | Chat model; the 4-bit build is meant to fit in 8 GB of VRAM | Planned |
-| `GRAPHRAG_EMBEDDING_MODEL` | `nomic-embed-text` | Embedding model | Planned |
+| `GRAPHRAG_LLM_BASE_URL` | `http://localhost:11434/v1` | OpenAI-compatible server for extraction, answers and embeddings | Done |
+| `GRAPHRAG_LLM_API_KEY` | | Bearer token, if the server needs one | Done |
+| `GRAPHRAG_LLM_MODEL` | `qwen2.5:7b` | Chat model; the 4-bit build is meant to fit in 8 GB of VRAM | Done |
+| `GRAPHRAG_EMBEDDING_MODEL` | `nomic-embed-text` | Embedding model | Done |
 | `GRAPHRAG_DB_PATH` | `./data/graph.db` | SQLite file for chunks, vectors and the graph | Planned |
 | `GRAPHRAG_MODE` | `hybrid` | Default retrieval mode: `vector`, `graph` or `hybrid` | Planned |
 
