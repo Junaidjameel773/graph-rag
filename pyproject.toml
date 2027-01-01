@@ -1,0 +1,29 @@
+[project]
+name = "graph-rag"
+version = "0.0.1"
+description = "Knowledge-graph RAG next to vector search: local LLM extraction, a SQLite graph, cited answers, benchmarked against plain vector RAG."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Junaid Jameel" }]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = ["httpx2","pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
