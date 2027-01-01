@@ -15,14 +15,14 @@ Vector search finds passages that look like the question. It can struggle when t
 
 Whether the graph actually helps is a question to measure, not assume: the same questions will run through `vector`, `graph` and `hybrid` modes and be scored with [ragbench](https://github.com/Junaidjameel773/ragbench).
 
-The project is at the scaffold stage: only `GET /health` works today. The tables below show what is planned.
+The project is at an early stage: `GET /health` and extraction from the command line work today. The tables below show what is planned.
 
 ## Features
 
 | Feature | Status |
 |---------|--------|
 | FastAPI service with health endpoint | Done |
-| Entity and relation extraction with a local LLM | Planned |
+| Entity and relation extraction with a local LLM | Done |
 | SQLite store for chunks, embeddings, entities and relations | Planned |
 | Document ingestion (Markdown and text) | Planned |
 | Vector retrieval baseline | Planned |
@@ -76,6 +76,14 @@ curl http://localhost:8000/health
 ```
 
 Interactive API docs are at http://localhost:8000/docs.
+
+To see the graph a model extracts from a text file, with an OpenAI-compatible server such as Ollama running:
+
+```bash
+uv run python -m graph_rag.extract notes.txt
+```
+
+It prints the entities and relations as JSON.
 
 ## Configuration
 
