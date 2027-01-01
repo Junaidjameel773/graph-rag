@@ -23,7 +23,7 @@ The project is at an early stage: `GET /health` and extraction from the command 
 |---------|--------|
 | FastAPI service with health endpoint | Done |
 | Entity and relation extraction with a local LLM | Done |
-| SQLite store for chunks, embeddings, entities and relations | Planned |
+| SQLite store for chunks, embeddings, entities and relations | Done |
 | Document ingestion (Markdown and text) | Planned |
 | Vector retrieval baseline | Planned |
 | Graph retrieval: entity linking and k-hop expansion | Planned |
@@ -95,7 +95,7 @@ Settings are environment variables, listed in [`.env.example`](.env.example). To
 | `GRAPHRAG_LLM_API_KEY` | | Bearer token, if the server needs one | Done |
 | `GRAPHRAG_LLM_MODEL` | `qwen2.5:7b` | Chat model; the 4-bit build is meant to fit in 8 GB of VRAM | Done |
 | `GRAPHRAG_EMBEDDING_MODEL` | `nomic-embed-text` | Embedding model | Done |
-| `GRAPHRAG_DB_PATH` | `./data/graph.db` | SQLite file for chunks, vectors and the graph | Planned |
+| `GRAPHRAG_DB_PATH` | `./data/graph.db` | SQLite file for chunks, vectors and the graph; its folder is created if missing | Done |
 | `GRAPHRAG_MODE` | `hybrid` | Default retrieval mode: `vector`, `graph` or `hybrid` | Planned |
 
 ## API
