@@ -74,8 +74,15 @@ class Store:
                 yield db
 
     def add_document(self, filename: str, chunks: list[Chunk]) -> int:
-        """Store a document with its chunks and graph, all or nothing. Returns its id."""
+        """Store a document with its chunks and graph, all or nothing. Returns its id.
+
+        A document with the same filename is replaced and gets a new id.
+        """
         with self._transaction() as db:
+            db.execute("BEGIN IMMEDIATE")  # lock first, so the old id cannot change under us
+            old = db.execute("SELECT id FROM documents WHERE filename = ?", (filename,)).fetchone()
+            if old:
+                _delete_document(db, old["id"])
             document_id = db.execute(
                 "INSERT INTO documents (filename) VALUES (?)", (filename,)
             ).lastrowid

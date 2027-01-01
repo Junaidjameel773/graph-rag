@@ -15,7 +15,7 @@ Vector search finds passages that look like the question. It can struggle when t
 
 Whether the graph actually helps is a question to measure, not assume: the same questions will run through `vector`, `graph` and `hybrid` modes and be scored with [ragbench](https://github.com/Junaidjameel773/ragbench).
 
-The project is at an early stage: `GET /health` and extraction from the command line work today. The tables below show what is planned.
+The project is at an early stage: documents can be ingested into the graph, but not searched yet. The tables below show what is planned.
 
 ## Features
 
@@ -24,7 +24,7 @@ The project is at an early stage: `GET /health` and extraction from the command 
 | FastAPI service with health endpoint | Done |
 | Entity and relation extraction with a local LLM | Done |
 | SQLite store for chunks, embeddings, entities and relations | Done |
-| Document ingestion (Markdown and text) | Planned |
+| Document ingestion (Markdown and text) | Done |
 | Vector retrieval baseline | Planned |
 | Graph retrieval: entity linking and k-hop expansion | Planned |
 | Hybrid retrieval with reciprocal rank fusion | Planned |
@@ -77,7 +77,17 @@ curl http://localhost:8000/health
 
 Interactive API docs are at http://localhost:8000/docs.
 
-To see the graph a model extracts from a text file, with an OpenAI-compatible server such as Ollama running:
+Ingesting documents needs an OpenAI-compatible server with a chat and an embedding model, such as Ollama:
+
+```bash
+ollama pull qwen2.5:7b
+ollama pull nomic-embed-text
+curl -F "file=@notes.md" http://localhost:8000/documents
+```
+
+The response reports how many chunks, entities and relations were stored, and how many chunks got no graph because extraction failed.
+
+To see the graph a model extracts from a text file without storing it:
 
 ```bash
 uv run python -m graph_rag.extract notes.txt
@@ -103,7 +113,9 @@ Settings are environment variables, listed in [`.env.example`](.env.example). To
 | Method | Endpoint | Description | Status |
 |--------|----------|-------------|--------|
 | `GET` | `/health` | Service status and version | Done |
-| `POST` | `/documents` | Upload a `.md` or `.txt` file; chunk, embed and extract the graph | Planned |
+| `POST` | `/documents` | Upload a UTF-8 `.md` or `.txt` file of up to 1 MB (multipart field `file`); chunk, embed and extract the graph. A file with an existing name replaces the old version. `502` if the LLM server fails, with nothing stored | Done |
+| `GET` | `/documents` | List documents with their chunk, entity and relation counts | Done |
+| `DELETE` | `/documents/{id}` | Delete a document and the graph data only it supported (`404` if unknown) | Done |
 | `POST` | `/search` | Top-k chunks for a query in `vector`, `graph` or `hybrid` mode | Planned |
 | `POST` | `/ask` | Grounded answer with inline `[n]` markers and citations | Planned |
 | `GET` | `/entities/{name}` | An entity, its relations and their source chunks | Planned |
